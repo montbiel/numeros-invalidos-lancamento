@@ -1,0 +1,7 @@
+Descricao.md
+Status.md
+.ENV
+.env
+__pycache__/
+.venv/
+.DS_Store

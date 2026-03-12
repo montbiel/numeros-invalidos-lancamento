@@ -1,0 +1,14 @@
+-- A API não cria tabelas. Ela apenas executa a query abaixo nas tabelas já existentes.
+--
+-- Query base (cf. Descricao.md):
+--
+--   SELECT DISTINCT c.wa_id
+--   FROM customers c
+--   INNER JOIN customer_tags ct ON c.id = ct.customer_id
+--   WHERE ct.campaign_id = :campaign_id
+--     AND c.is_phone_valid = false
+--     AND c.created_at::date >= :data_inicio
+--     AND c.created_at::date <= :data_fim
+--
+-- Expectativa: tabelas customers (id, wa_id, is_phone_valid, created_at),
+--              customer_tags (customer_id, campaign_id). Não usa tabela campaigns.
